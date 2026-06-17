@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+
+const doctorPanel = [
+  {
+    image: "/images/doctor-senior-male.png",
+    name: "Dr. Alexander Vyas, MD, FACC",
+    specialty: "Chief Cardiologist & Medical Director",
+    qualification: "MD (Internal Medicine) - Harvard Medical School, Fellowship in Cardiology (FACC)",
+    experience: "22 Years",
+    timings: "Mon, Wed, Fri | 09:00 AM - 01:00 PM",
+    bio: "Pioneered computerized keyhole surgical procedures. Leads clinical cardiology programs."
+  },
+  {
+    image: "/images/doctor-specialist-female.png",
+    name: "Dr. Evelyn Sinclair, PhD, MD",
+    specialty: "Director of Neurosurgery & Spine",
+    qualification: "MD (Neurosurgery) - Johns Hopkins University, PhD in Neuro-Genomics",
+    experience: "16 Years",
+    timings: "Tue, Thu, Sat | 10:00 AM - 02:00 PM",
+    bio: "Specialist in cranial microsurgery and functional spinal neuro-therapies."
+  },
+  {
+    image: "/images/doctor-senior-male.png", // Reuse existing image for panel completeness
+    name: "Dr. Rajesh Kumar, MS (Gen Surgery)",
+    specialty: "Senior Consultant - General Surgery",
+    qualification: "MBBS, MS (General Surgery) - Madras Medical College",
+    experience: "15 Years",
+    timings: "Mon-Sat | 02:00 PM - 06:00 PM",
+    bio: "Expertise in gastrointestinal laparoscopic treatments and acute trauma surgeries."
+  },
+  {
+    image: "/images/doctor-specialist-female.png", // Reuse existing image for panel completeness
+    name: "Dr. Priya Rajan, MD, DGO",
+    specialty: "Chief Obstetrician & Gynaecologist",
+    qualification: "MBBS, MD (OB/GYN), DGO - Stanley Medical College",
+    experience: "12 Years",
+    timings: "Mon-Fri | 11:00 AM - 04:00 PM",
+    bio: "Focuses on high-risk maternal healthcare, birthing suite guidance, and women's health."
+  }
+];
+---
+
+<Layout 
+  title="Our Doctors | VYASINI Multi Specialty Hospital"
+  description="Consult our board-certified specialist doctors. Harvard and Johns Hopkins alumni leading cardiology, neurology, surgery, and OB/GYN departments."
+>
+  <PageBanner 
+    title="Distinguished Clinicians" 
+    subtitle="Our doctors hold distinguished board certifications and global academic qualifications."
+    currentPage="Doctors"
+  />
+
+  <!-- Doctors Directory -->
+  <section class="py-24 bg-cream-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        {doctorPanel.map((doc) => (
+          <div class="bg-white rounded-3xl border border-gold/15 overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group flex flex-col sm:flex-row h-full">
+            
+            <!-- Left: Doctor Photo -->
+            <div class="w-full sm:w-2/5 relative h-[280px] sm:h-auto overflow-hidden bg-navy shrink-0">
+              <img 
+                src={doc.image} 
+                alt={doc.name} 
+                class="w-full h-full object-cover object-center scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-navy/30 to-transparent"></div>
+              <div class="absolute top-4 left-4 glass-card px-2.5 py-1 rounded-full border border-gold/40">
+                <span class="text-gold font-inter font-semibold text-[8px] uppercase tracking-wider">Consultant</span>
+              </div>
+            </div>
+
+            <!-- Right: Doctor Bio details -->
+            <div class="w-full sm:w-3/5 p-8 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div>
+                  <span class="text-gold font-inter font-semibold text-[9px] uppercase tracking-wider block mb-1">{doc.specialty}</span>
+                  <h3 class="text-navy font-playfair font-bold text-xl leading-snug">{doc.name}</h3>
+                </div>
+
+                <!-- Technical Profile Details -->
+                <div class="space-y-2 text-xs font-light">
+                  <p class="text-navy/60"><strong class="font-semibold text-navy/85">Qualification:</strong> {doc.qualification}</p>
+                  <p class="text-navy/60"><strong class="font-semibold text-navy/85">Clinical Experience:</strong> {doc.experience}</p>
+                  <p class="text-navy/60"><strong class="font-semibold text-navy/85">Consultation Hours:</strong> <span class="text-gold font-semibold">{doc.timings}</span></p>
+                </div>
+
+                <p class="text-navy/80 font-light text-xs leading-relaxed border-t border-navy/5 pt-3">
+                  {doc.bio}
+                </p>
+              </div>
+
+              <!-- Consultation Booking Button -->
+              <div class="pt-4 border-t border-navy/5 flex items-center justify-between">
+                <a 
+                  href={`/appointment?doc=${doc.name.toLowerCase().replace(/ /g, '-').replace(/,/g, '')}`}
+                  class="px-5 py-2.5 rounded-full bg-navy hover:bg-gold text-white hover:text-navy-dark font-semibold text-[10px] uppercase tracking-widest transition-all duration-300 shadow-sm"
+                >
+                  Book Appointment
+                </a>
+                <a 
+                  href={`https://wa.me/1800123456?text=Hello,%20I%20would%20like%20to%20book%20a%20consultation%20with%20${encodeURIComponent(doc.name)}`}
+                  target="_blank"
+                  class="text-navy/60 hover:text-gold font-semibold text-[10px] uppercase tracking-widest flex items-center gap-1.5 transition-colors"
+                >
+                  WhatsApp Quick Book <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-gold"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+</Layout>

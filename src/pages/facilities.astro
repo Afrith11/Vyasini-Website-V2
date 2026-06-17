@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+
+const facilities = [
+  {
+    icon: "shield-alert",
+    title: "24/7 Emergency Care",
+    desc: "Equipped with diagnostic monitors, crash carts, and dedicated trauma physicians to respond to critical medical emergencies immediately."
+  },
+  {
+    icon: "users",
+    title: "Consultation Rooms",
+    desc: "Private, spacious, and soundproof chambers designed to make your consultations comfortable and completely confidential."
+  },
+  {
+    icon: "microscope",
+    title: "Laboratory Services",
+    desc: "Fully computerized diagnostic pathology labs offering ultra-fast, accurate blood panels, culture tests, and medical analytics."
+  },
+  {
+    icon: "pill",
+    title: "In-House Pharmacy",
+    desc: "Fully stocked pharmacy operating 24/7, providing authentic medications, medical aids, and wellness supplements directly to patients."
+  },
+  {
+    icon: "baby",
+    title: "Maternal Care Unit",
+    desc: "Dedicated labor and delivery suites, infant care chambers, and comfortable postpartum wellness setups."
+  },
+  {
+    icon: "cpu",
+    title: "Modern Medical Equipment",
+    desc: "Pioneering therapeutic lasers, high-precision digital scanning systems, and computer-guided surgery gear."
+  },
+  {
+    icon: "sofa",
+    title: "Patient Waiting Area",
+    desc: "Spacious lounges furnished with premium leather seating, warm ambient lighting, complimentary refreshments, and quiet cooling."
+  },
+  {
+    icon: "sparkles",
+    title: "Clean and Hygienic Environment",
+    desc: "Strict HEPA filtration systems, automatic sterilization protocols, and daily sanitization logs guaranteeing clinical safety."
+  }
+];
+---
+
+<Layout 
+  title="Our Facilities | VYASINI Multi Specialty Hospital"
+  description="Explore our high-tech medical facilities. Emergency care, modern consultation suites, computerized pathology labs, 24/7 pharmacy, and sterile environments."
+>
+  <PageBanner 
+    title="Medical Facilities" 
+    subtitle="Engineered for clinical precision. Furnished for luxury recovery and safety."
+    currentPage="Facilities"
+  />
+
+  <!-- Facilities section -->
+  <section class="py-24 bg-cream-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {facilities.map((fac) => (
+          <div class="bg-white p-8 rounded-3xl border border-gold/15 hover-gold-glow flex flex-col justify-between h-full transition-all duration-300 shadow-sm">
+            <div class="space-y-5">
+              <!-- Icon -->
+              <div class="w-12 h-12 rounded-2xl bg-navy/5 border border-gold/25 flex items-center justify-center text-gold shrink-0">
+                <i data-lucide={fac.icon} class="w-6 h-6"></i>
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-navy font-playfair font-bold text-lg leading-tight">
+                {fac.title}
+              </h3>
+
+              <!-- Description -->
+              <p class="text-navy/70 text-xs font-light leading-relaxed">
+                {fac.desc}
+              </p>
+            </div>
+
+            <!-- Accent badge footer inside card -->
+            <div class="mt-6 pt-4 border-t border-navy/5">
+              <span class="text-gold font-inter font-semibold text-[8px] uppercase tracking-wider block">Operational & Verified</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Gallery Teaser -->
+  <section class="py-16 bg-navy text-white text-center border-t border-gold/10">
+    <div class="max-w-4xl mx-auto px-6 space-y-4">
+      <h3 class="text-white font-playfair font-bold text-xl sm:text-2xl">Want to See Our Healing Infrastructure?</h3>
+      <p class="text-cream-dark/60 font-light text-xs">
+        Browse our photo gallery showing real hospital buildings, reception bays, and consultation rooms.
+      </p>
+      <div class="pt-4">
+        <a href="/gallery" class="px-8 py-3.5 bg-gold hover:bg-gold-light text-navy-dark font-bold text-xs uppercase tracking-widest rounded-full transition-all duration-300">
+          View Hospital Gallery
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

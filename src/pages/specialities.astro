@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+
+const coreSpecialties = [
+  {
+    icon: "activity",
+    title: "General Medicine",
+    desc: "Comprehensive diagnosis, prevention, and treatment of chronic adult medical conditions. Our general physicians manage complex multi-system disorders.",
+    features: ["Hypertension Management", "Infectious Disease Care", "Geriatric Care Pathways"]
+  },
+  {
+    icon: "scissors",
+    title: "General Surgery",
+    desc: "Advanced surgical interventions encompassing laparoscopic (keyhole) procedures, open surgeries, and minor surgical wound treatments.",
+    features: ["Laparoscopic Surgery", "Hernia & Appendix Procedures", "Minimally Invasive Trauma"]
+  },
+  {
+    icon: "baby",
+    title: "Obstetrics & Gynaecology",
+    desc: "Dedicated prenatal health management, childbirth assistance, postpartum recovery guidance, and comprehensive female reproductive healthcare.",
+    features: ["High-Risk Pregnancies", "Painless Deliveries", "Menopausal Wellness Plans"]
+  },
+  {
+    icon: "heart-handshake",
+    title: "Paediatrics",
+    desc: "Childhood health diagnostics, milestone assessments, standard immunizations, and caring pediatric treatments for infants, toddlers, and adolescents.",
+    features: ["Newborn Screening", "Immunization Schedules", "Pediatric Asthma Care"]
+  },
+  {
+    icon: "bone",
+    title: "Orthopaedics",
+    desc: "Specialized joint care, surgical fracture repairs, treatment for degenerative bone diseases, and structured post-injury physical rehabilitation.",
+    features: ["Robotic Joint Replacements", "Fracture Clinic", "Arthroscopy & Sports Medicine"]
+  },
+  {
+    icon: "droplet",
+    title: "Diabetes Care",
+    desc: "Bespoke diabetic care programs mapping blood glucose fluctuations, dietary controls, insulin schedules, and preventing chronic diabetic complications.",
+    features: ["Continuous Glucose Tracking", "Diabetic Foot Care Clinic", "Nutritional Counseling"]
+  },
+  {
+    icon: "shield-alert",
+    title: "Emergency Medicine",
+    desc: "Fast, specialized critical care response available 24/7. Equipped to address respiratory crises, trauma wounds, and acute medical emergencies.",
+    features: ["Cardiac Resuscitation", "Acute Trauma Management", "Triage & Ambulance Services"]
+  },
+  {
+    icon: "users",
+    title: "Family Healthcare",
+    desc: "Continuous wellness care for the entire household. Our family physicians focus on health education, disease prevention, and routine checkups.",
+    features: ["Annual Health Checks", "Preventative Care", "Household Health Counseling"]
+  }
+];
+---
+
+<Layout 
+  title="Clinical Specialities | VYASINI Multi Specialty Hospital"
+  description="Explore the clinical domains of VYASINI Hospital. General Medicine, General Surgery, OB/GYN, Paediatrics, Orthopaedics, Diabetes Care, and Emergency Medicine."
+>
+  <PageBanner 
+    title="Clinical Specialities" 
+    subtitle="Internationally recognized treatments delivered locally with precision and care."
+    currentPage="Specialities"
+  />
+
+  <!-- Specialities Grid Section -->
+  <section class="py-24 bg-cream-light relative z-10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        
+        {coreSpecialties.map((spec) => (
+          <div class="bg-white p-8 rounded-3xl border border-gold/15 hover-gold-glow flex flex-col justify-between h-full transition-all duration-300 shadow-sm">
+            <div>
+              <!-- Icon Container -->
+              <div class="w-12 h-12 rounded-2xl bg-navy/5 border border-gold/25 flex items-center justify-center text-gold mb-6 shrink-0">
+                <i data-lucide={spec.icon} class="w-6 h-6"></i>
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-navy font-playfair font-bold text-lg mb-3">
+                {spec.title}
+              </h3>
+
+              <!-- Description -->
+              <p class="text-navy/70 text-xs font-light leading-relaxed mb-6">
+                {spec.desc}
+              </p>
+            </div>
+
+            <!-- Features and CTA Button -->
+            <div class="space-y-6">
+              <ul class="space-y-2 border-t border-navy/5 pt-4">
+                {spec.features.map((feat) => (
+                  <li class="flex items-center gap-2 text-[10px] font-semibold tracking-wider text-navy/85 uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+                    {feat}
+                  </li>
+                ))}
+              </ul>
+
+              <a 
+                href={`/appointment?dept=${spec.title.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}`}
+                class="block w-full text-center py-2.5 rounded-xl border border-navy text-navy hover:bg-gold hover:border-gold hover:text-navy-dark font-semibold text-[10px] uppercase tracking-widest transition-all duration-300"
+              >
+                Book Department Consult
+              </a>
+            </div>
+          </div>
+        ))}
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Banner Section -->
+  <section class="py-20 bg-navy text-white text-center">
+    <div class="max-w-4xl mx-auto px-6 space-y-6">
+      <h3 class="text-white font-playfair font-bold text-2xl sm:text-3xl">Requires Immediate Medical Action?</h3>
+      <p class="text-cream-dark/60 font-light text-xs sm:text-sm">
+        Our critical care and emergency department works 24/7. Directly reach out to our duty admissions officers.
+      </p>
+      <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:+1800123456" class="px-8 py-3.5 bg-gold hover:bg-gold-light text-navy-dark font-bold text-xs uppercase tracking-widest rounded-full transition-all duration-300 inline-flex items-center justify-center gap-2">
+          <i data-lucide="phone" class="w-4 h-4"></i> Call Emergency Desk
+        </a>
+        <a href="/contact" class="px-8 py-3.5 border border-white/30 hover:border-gold hover:text-gold rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 inline-flex items-center justify-center">
+          Contact Admissions Office
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

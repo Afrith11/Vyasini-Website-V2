@@ -1,0 +1,210 @@
+---
+---
+<section id="contact" class="py-32 bg-cream-light relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Left Column: Contact details & Map Mock -->
+      <div class="lg:col-span-5 space-y-10">
+        <div>
+          <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block mb-3">Concierge Desk</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-navy leading-tight">
+            Begin Your Care <span class="text-gold italic font-normal">Pathway Today</span>
+          </h2>
+          <p class="text-navy/70 font-light mt-4 leading-relaxed text-sm">
+            Contact our private concierge desk to arrange medical travel, arrange inpatient admissions, or schedule a tour of our diagnostics facilities.
+          </p>
+        </div>
+
+        <!-- Contact Items -->
+        <div class="space-y-6">
+          <div class="flex gap-5 items-start">
+            <div class="w-10 h-10 rounded-lg bg-navy border border-gold/20 flex items-center justify-center text-gold shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-navy font-playfair font-semibold text-base">Hospital Location</h4>
+              <p class="text-navy/70 text-xs font-light mt-1">100 Royal Crescent Parkway, Medical District, Suite 500</p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 items-start">
+            <div class="w-10 h-10 rounded-lg bg-navy border border-gold/20 flex items-center justify-center text-gold shrink-0">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-navy font-playfair font-semibold text-base">Direct Concierge</h4>
+              <p class="text-navy/70 text-xs font-light mt-1">International desk: +1 (800) 123-456</p>
+              <p class="text-navy/70 text-xs font-light">Local line: +1 (555) 789-012</p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 items-start">
+            <div class="w-10 h-10 rounded-lg bg-navy border border-gold/20 flex items-center justify-center text-gold shrink-0">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-navy font-playfair font-semibold text-base">Secure Admissions Email</h4>
+              <p class="text-navy/70 text-xs font-light mt-1">concierge@vyasinihospital.com</p>
+              <p class="text-navy/70 text-xs font-light">admissions@vyasinihospital.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Luxury Styled Map Mock -->
+        <div class="rounded-3xl overflow-hidden border border-gold/15 bg-navy shadow-lg relative h-[250px] flex items-center justify-center">
+          <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <!-- Stylized Mock Map Element -->
+          <div class="relative text-center p-6 z-10 space-y-3">
+            <div class="w-12 h-12 rounded-full border border-gold bg-navy flex items-center justify-center mx-auto shadow-2xl animate-bounce">
+              <i data-lucide="map-pin" class="w-6 h-6 text-gold"></i>
+            </div>
+            <span class="text-gold font-inter font-bold text-[9px] uppercase tracking-[0.2em] block">Vyasini Medical Campus</span>
+            <p class="text-white font-playfair text-sm">Pre-flight transit routes and valet drop-off spots available.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Appointment Form -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-gold/15 p-8 sm:p-12 shadow-2xl relative">
+        <!-- Subtle gold line top decoration -->
+        <div class="absolute top-0 left-0 w-full h-1.5 gold-gradient rounded-t-3xl"></div>
+
+        <h3 class="text-navy font-playfair font-bold text-2xl mb-8">Schedule Private Consultation</h3>
+
+        <!-- Form -->
+        <form class="space-y-6" id="appointment-form">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Full Name -->
+            <div class="space-y-2">
+              <label for="name" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Full Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                required 
+                placeholder="e.g. Lord John Spencer"
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              />
+            </div>
+
+            <!-- Email -->
+            <div class="space-y-2">
+              <label for="email" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Email Address</label>
+              <input 
+                type="email" 
+                id="email" 
+                required 
+                placeholder="e.g. john@spencerestate.com"
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Phone -->
+            <div class="space-y-2">
+              <label for="phone" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Phone Number</label>
+              <input 
+                type="tel" 
+                id="phone" 
+                required 
+                placeholder="e.g. +1 (555) 019-2834"
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              />
+            </div>
+
+            <!-- Preferred Date -->
+            <div class="space-y-2">
+              <label for="date" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Preferred Date</label>
+              <input 
+                type="date" 
+                id="date" 
+                required 
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Specialty -->
+            <div class="space-y-2">
+              <label for="specialty" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Select Department</label>
+              <select 
+                id="specialty" 
+                required
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              >
+                <option value="" disabled selected>Choose Specialty</option>
+                <option value="cardio">Cardiology & Vascular Medicine</option>
+                <option value="neuro">Neurology & Neurosurgery</option>
+                <option value="ortho">Premium Orthopedics</option>
+                <option value="oncology">Precision Oncology</option>
+                <option value="wellness">Executive Wellness</option>
+              </select>
+            </div>
+
+            <!-- Doctor -->
+            <div class="space-y-2">
+              <label for="doctor" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Select Clinician</label>
+              <select 
+                id="doctor" 
+                required
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              >
+                <option value="" disabled selected>Choose Specialist</option>
+                <option value="vyas">Dr. Alexander Vyas, MD</option>
+                <option value="sinclair">Dr. Evelyn Sinclair, PhD</option>
+                <option value="any">First Available Medical Director</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="space-y-2">
+            <label for="notes" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Clinical Notes / Private Requests</label>
+            <textarea 
+              id="notes" 
+              rows="4" 
+              placeholder="Please describe your symptoms, desired treatment timeline, or private security requests..."
+              class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            class="w-full py-4 rounded-xl bg-navy hover:bg-gold text-white hover:text-navy-dark font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-xl"
+          >
+            Submit Secure Admissions Request
+          </button>
+        </form>
+
+        <!-- Success Toast Mock -->
+        <div id="success-toast" class="hidden mt-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-xs text-center font-medium">
+          <i data-lucide="check-circle" class="w-4 h-4 text-green-600 inline-block mr-1 -mt-0.5"></i>
+          Your request was transmitted securely. Our VIP admissions team will contact you within 2 hours.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple form submission mock to give a luxurious interactive experience
+  const form = document.getElementById('appointment-form');
+  const toast = document.getElementById('success-toast');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (toast) {
+      toast.classList.remove('hidden');
+      form.reset();
+      
+      // Auto-hide toast after 6 seconds
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 6000);
+    }
+  });
+</script>

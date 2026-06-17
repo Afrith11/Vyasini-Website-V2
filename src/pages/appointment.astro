@@ -1,0 +1,252 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+---
+
+<Layout 
+  title="Request Appointment | VYASINI Multi Specialty Hospital"
+  description="Book your clinical consultation at VYASINI Hospital. Select your department and preferred time, then submit securely via WhatsApp or Email."
+>
+  <PageBanner 
+    title="Schedule Clinical Consult" 
+    subtitle="Submit your details. Direct secure transmissions via WhatsApp or email to our concierge."
+    currentPage="Appointment"
+  />
+
+  <section class="py-24 bg-cream-light">
+    <div class="max-w-4xl mx-auto px-6">
+      
+      <div class="bg-white rounded-3xl border border-gold/15 p-8 sm:p-12 shadow-2xl relative">
+        <div class="absolute top-0 left-0 w-full h-1.5 gold-gradient rounded-t-3xl"></div>
+
+        <h3 class="text-navy font-playfair font-bold text-2xl mb-8">Secure Admissions Registry</h3>
+
+        <form class="space-y-6" id="vip-booking-form">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Name -->
+            <div class="space-y-2">
+              <label for="p-name" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Patient Name</label>
+              <input 
+                type="text" 
+                id="p-name" 
+                required 
+                placeholder="e.g. Lord John Spencer"
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              />
+            </div>
+
+            <!-- Phone -->
+            <div class="space-y-2">
+              <label for="p-phone" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Phone Number</label>
+              <input 
+                type="tel" 
+                id="p-phone" 
+                required 
+                placeholder="e.g. +91 98765 43210"
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <!-- Specialty Department -->
+            <div class="space-y-2">
+              <label for="p-dept" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Department</label>
+              <select 
+                id="p-dept" 
+                required
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              >
+                <option value="" disabled selected>Select Department</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="General Surgery">General Surgery</option>
+                <option value="Obstetrics & Gynaecology">Obstetrics & Gynaecology</option>
+                <option value="Paediatrics">Paediatrics</option>
+                <option value="Orthopaedics">Orthopaedics</option>
+                <option value="Diabetes Care">Diabetes Care</option>
+                <option value="Emergency Medicine">Emergency Medicine</option>
+                <option value="Family Healthcare">Family Healthcare</option>
+              </select>
+            </div>
+
+            <!-- Preferred Date -->
+            <div class="space-y-2">
+              <label for="p-date" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Preferred Date</label>
+              <input 
+                type="date" 
+                id="p-date" 
+                required 
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              />
+            </div>
+
+            <!-- Preferred Time -->
+            <div class="space-y-2">
+              <label for="p-time" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Preferred Time</label>
+              <select 
+                id="p-time" 
+                required
+                class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+              >
+                <option value="" disabled selected>Select Time Slot</option>
+                <option value="Morning (09:00 AM - 12:00 PM)">Morning (09:00 AM - 12:00 PM)</option>
+                <option value="Afternoon (12:00 PM - 04:00 PM)">Afternoon (12:00 PM - 04:00 PM)</option>
+                <option value="Evening (04:00 PM - 08:00 PM)">Evening (04:00 PM - 08:00 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="space-y-2">
+            <label for="p-message" class="block text-navy/70 font-semibold text-[10px] uppercase tracking-wider">Message / Clinical History Note</label>
+            <textarea 
+              id="p-message" 
+              rows="4" 
+              placeholder="Provide symptoms, health card numbers, or private accommodation requests..."
+              class="w-full px-4 py-3 rounded-lg border border-navy/10 focus:border-gold focus:ring-1 focus:ring-gold outline-none transition-all text-sm font-light text-navy bg-cream-light/30"
+            ></textarea>
+          </div>
+
+          <!-- Submission Action buttons -->
+          <div class="pt-6 border-t border-navy/5 space-y-4">
+            <span class="block text-center text-[10px] font-bold tracking-wider text-navy/40 uppercase">Complete transmission using:</span>
+            
+            <div class="appointment-button-container">
+              <!-- Submit via WhatsApp -->
+              <button 
+                type="button" 
+                id="btn-whatsapp"
+                class="btn-submit btn-wa"
+              >
+                SUBMIT VIA WHATSAPP
+              </button>
+
+              <!-- Submit via Email -->
+              <button 
+                type="button" 
+                id="btn-email"
+                class="btn-submit btn-mail"
+              >
+                SUBMIT VIA EMAIL
+              </button>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Client-side action handlers -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const nameInput = document.getElementById('p-name') as HTMLInputElement;
+      const phoneInput = document.getElementById('p-phone') as HTMLInputElement;
+      const deptInput = document.getElementById('p-dept') as HTMLSelectElement;
+      const dateInput = document.getElementById('p-date') as HTMLInputElement;
+      const timeInput = document.getElementById('p-time') as HTMLSelectElement;
+      const msgInput = document.getElementById('p-message') as HTMLTextAreaElement;
+
+      const whatsappBtn = document.getElementById('btn-whatsapp');
+      const emailBtn = document.getElementById('btn-email');
+
+      // Validation check helper
+      const validate = () => {
+        if (!nameInput.value || !phoneInput.value || !deptInput.value || !dateInput.value || !timeInput.value) {
+          alert('Please fill out all required fields before submitting.');
+          return false;
+        }
+        return true;
+      };
+
+      // Get pre-formatted text details
+      const getFormattedText = () => {
+        return `Vyasini Hospital Admission Request:\n` +
+               `- Patient Name: ${nameInput.value}\n` +
+               `- Phone: ${phoneInput.value}\n` +
+               `- Department: ${deptInput.value}\n` +
+               `- Date: ${dateInput.value}\n` +
+               `- Time Slot: ${timeInput.value}\n` +
+               `- Notes: ${msgInput.value || 'None'}`;
+      };
+
+      // WhatsApp redirection
+      whatsappBtn?.addEventListener('click', () => {
+        if (validate()) {
+          const text = getFormattedText();
+          const encoded = encodeURIComponent(text);
+          // Redirection to WhatsApp
+          window.open(`https://wa.me/1800123456?text=${encoded}`, '_blank');
+        }
+      });
+
+      // Email Redirection
+      emailBtn?.addEventListener('click', () => {
+        if (validate()) {
+          const text = getFormattedText();
+          const encodedBody = encodeURIComponent(text);
+          const encodedSubject = encodeURIComponent(`Appointment Booking Request - ${nameInput.value}`);
+          // Open system email draft
+          window.location.href = `mailto:concierge@vyasinihospital.com?subject=${encodedSubject}&body=${encodedBody}`;
+        }
+      });
+    });
+  </script>
+
+  <style>
+    .appointment-button-container {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .appointment-button-container {
+        flex-direction: row;
+      }
+    }
+
+    .btn-submit {
+      flex: 1;
+      width: 100%;
+      height: 58px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px -3px rgba(10, 35, 66, 0.1);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-wa {
+      background-color: #25D366;
+      color: #FFFFFF;
+    }
+
+    .btn-wa:hover {
+      background-color: #1ebe54;
+      box-shadow: 0 10px 20px -3px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-mail {
+      background-color: #0A2342;
+      color: #FFFFFF;
+    }
+
+    .btn-mail:hover {
+      background-color: #071930;
+      box-shadow: 0 10px 20px -3px rgba(10, 35, 66, 0.3);
+    }
+  </style>
+</Layout>

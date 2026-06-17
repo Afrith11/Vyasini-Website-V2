@@ -1,0 +1,175 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+
+const galleryCategories = [
+  { slug: "all", label: "All" },
+  { slug: "building", label: "Hospital Building" },
+  { slug: "reception", label: "Reception" },
+  { slug: "consultation", label: "Consultation Rooms" },
+  { slug: "doctors", label: "Doctors" },
+  { slug: "facilities", label: "Facilities" },
+  { slug: "equipment", label: "Medical Equipment" }
+];
+
+const galleryItems = [
+  {
+    image: "/images/hero-bg.png",
+    category: "reception",
+    title: "Main Reception Lobby",
+    desc: "Bespoke 5-star welcome lounge and patient check-in counter."
+  },
+  {
+    image: "/images/about-room.png",
+    category: "facilities",
+    title: "Premium Recuperation Suite",
+    desc: "Boutique private patient recovery suite equipped with smart clinical amenities."
+  },
+  {
+    image: "/images/doctor-senior-male.png",
+    category: "doctors",
+    title: "Dr. Alexander Vyas in Consultation",
+    desc: "Board-certified cardiologist leading cardiac wellness reviews."
+  },
+  {
+    image: "/images/facility-diagnostic.png",
+    category: "equipment",
+    title: "Precision MRI scanner",
+    desc: "High-tesla computerized imaging equipment for ultra-precise diagnostics."
+  },
+  {
+    image: "/images/facility-vip-lounge.png",
+    category: "reception",
+    title: "Executive Waiting Lounge",
+    desc: "Spacious lounges furnished for patient families and guest comfort."
+  },
+  {
+    image: "/images/about-room.png", // Reused placeholder for consultation
+    category: "consultation",
+    title: "Outpatient Consultation Room",
+    desc: "Private consulting rooms for family wellness evaluations."
+  },
+  {
+    image: "/images/hero-bg.png", // Reused placeholder for building
+    category: "building",
+    title: "Pulikuthi-Bodinayakanur Campus",
+    desc: "Modern architectural hospital facade facing the Sillamarathupatti green slopes."
+  }
+];
+---
+
+<Layout 
+  title="Hospital Gallery | VYASINI Multi Specialty Hospital"
+  description="Explore the gallery of VYASINI Hospital. View our hospital buildings, luxury reception lobby, consultation chambers, and high-tech medical scanners."
+>
+  <PageBanner 
+    title="Hospital Photo Gallery" 
+    subtitle="A visual tour of our modern healing infrastructure, diagnostics suites, and boutique wards."
+    currentPage="Gallery"
+  />
+
+  <!-- Filter tabs section -->
+  <section class="py-24 bg-cream-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      
+      <!-- Tabs header -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-16" id="filter-tabs-container">
+        {galleryCategories.map((cat) => (
+          <button 
+            data-filter={cat.slug}
+            class={`px-6 py-2.5 rounded-full border text-xs uppercase tracking-widest font-semibold transition-all duration-300 ${
+              cat.slug === "all" 
+                ? "bg-navy text-white border-navy" 
+                : "border-gold/20 text-navy hover:border-gold hover:text-gold bg-white"
+            } filter-tab-btn`}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid-element">
+        {galleryItems.map((item) => (
+          <div 
+            data-category={item.category}
+            class="bg-white rounded-3xl overflow-hidden border border-gold/15 shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group gallery-item-card"
+          >
+            <!-- Image viewport -->
+            <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+              <img 
+                src={item.image} 
+                alt={item.title} 
+                class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent"></div>
+              
+              <!-- Category badge overlay -->
+              <span class="absolute top-4 left-4 glass-card px-2.5 py-1 rounded-full border border-gold/30 text-gold font-inter font-semibold text-[8px] uppercase tracking-wider">
+                {item.category}
+              </span>
+            </div>
+
+            <!-- Content Details bottom -->
+            <div class="p-6 space-y-2">
+              <h3 class="text-navy font-playfair font-bold text-lg leading-tight">
+                {item.title}
+              </h3>
+              <p class="text-navy/70 text-xs font-light leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Client-side filter script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.filter-tab-btn');
+      const cards = document.querySelectorAll('.gallery-item-card');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filterValue = tab.getAttribute('data-filter');
+
+          // Highlight selected tab
+          tabs.forEach(t => {
+            t.classList.remove('bg-navy', 'text-white', 'border-navy');
+            t.classList.add('border-gold/20', 'text-navy', 'bg-white');
+          });
+          tab.classList.remove('border-gold/20', 'text-navy', 'bg-white');
+          tab.classList.add('bg-navy', 'text-white', 'border-navy');
+
+          // Filter card cards
+          cards.forEach((card) => {
+            // @ts-ignore
+            const cardCategory = card.getAttribute('data-category');
+            if (filterValue === 'all' || cardCategory === filterValue) {
+              // @ts-ignore
+              card.style.display = 'block';
+              setTimeout(() => {
+                // @ts-ignore
+                card.style.opacity = '1';
+                // @ts-ignore
+                card.style.transform = 'scale(1)';
+              }, 50);
+            } else {
+              // @ts-ignore
+              card.style.opacity = '0';
+              // @ts-ignore
+              card.style.transform = 'scale(0.95)';
+              setTimeout(() => {
+                // @ts-ignore
+                card.style.display = 'none';
+              }, 300);
+            }
+          });
+        });
+      });
+    });
+  </script>
+</Layout>

@@ -1,0 +1,75 @@
+---
+const articles = [
+  {
+    category: "Cardiovascular Science",
+    title: "Revolutionizing Heart Recovery: Robotic Microsurgery Advancements",
+    excerpt: "How computer-guided thoracic procedures are shortening recuperation windows from months to days.",
+    date: "June 12, 2026",
+    author: "Dr. Alexander Vyas"
+  },
+  {
+    category: "Preventative Longevity",
+    title: "The VIP Longevity Blueprint: Tailoring Genomic Assessments",
+    excerpt: "Discover how diagnostic gene sequencing empowers custom preventative path planning.",
+    date: "June 05, 2026",
+    author: "Dr. Evelyn Sinclair"
+  },
+  {
+    category: "Luxury Hospitality",
+    title: "Healing Landscapes: How Hospital Architecture Restores Peace",
+    excerpt: "Examining the clinical impact of warm lighting, spacious lobbies, and botanical spaces on healing.",
+    date: "May 28, 2026",
+    author: "Administration Board"
+  }
+];
+---
+<section id="articles" class="py-32 bg-navy relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+      <div class="max-w-2xl">
+        <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block mb-3">Academic Press & Insight</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-white leading-tight">
+          Pioneering Perspectives from <span class="text-gold italic font-normal">Our Clinicians</span>
+        </h2>
+      </div>
+      <a href="#contact" class="px-6 py-3 border border-gold/30 hover:border-gold text-gold hover:text-white rounded-full font-semibold text-xs uppercase tracking-widest transition-all duration-300 self-start md:self-end">
+        View Medical Journals
+      </a>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {articles.map((art) => (
+        <article class="glass-card-dark rounded-3xl border border-gold/10 hover-gold-glow p-8 flex flex-col justify-between h-full group">
+          <div class="space-y-4">
+            <!-- Category and Date -->
+            <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider">
+              <span class="text-gold">{art.category}</span>
+              <span class="text-cream-dark/40">{art.date}</span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-white font-playfair font-bold text-lg sm:text-xl leading-snug group-hover:text-gold transition-colors">
+              <a href="#contact">{art.title}</a>
+            </h3>
+
+            <!-- Excerpt -->
+            <p class="text-cream-dark/60 font-light text-xs leading-relaxed">
+              {art.excerpt}
+            </p>
+          </div>
+
+          <!-- Bottom block author -->
+          <div class="pt-6 mt-6 border-t border-gold/5 flex items-center justify-between">
+            <span class="text-cream-dark/80 text-[10px] font-medium tracking-wide uppercase">By {art.author}</span>
+            <a href="#contact" class="text-gold hover:text-white font-semibold text-xs flex items-center gap-1 group-hover:translate-x-1 transition-all">
+              Read Article <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

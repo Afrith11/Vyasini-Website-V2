@@ -1,0 +1,67 @@
+---
+const items = [
+  {
+    image: "/images/hero-bg.png",
+    title: "Accredited Main Lobby",
+    subtitle: "5-Star Reception Hall"
+  },
+  {
+    image: "/images/about-room.png",
+    title: "Premium Wellness Suite",
+    subtitle: "Deluxe Recuperation Space"
+  },
+  {
+    image: "/images/facility-diagnostic.png",
+    title: "Precision Imaging Center",
+    subtitle: "Advanced MRI & Scan Suite"
+  },
+  {
+    image: "/images/facility-vip-lounge.png",
+    title: "VIP Executive Lounge",
+    subtitle: "Comfort Waiting Zone"
+  }
+];
+---
+<section id="gallery" class="py-32 bg-cream-light relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    
+    <div class="text-center max-w-2xl mx-auto mb-20">
+      <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block mb-3">Therapeutic Environments</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-navy leading-tight">
+        A Healing Space Crafted <span class="text-gold italic font-normal">For Tranquility</span>
+      </h2>
+      <p class="text-navy/70 font-light mt-4 text-xs sm:text-sm">
+        Explore our premium infrastructure, designed to reduce clinical stress and foster swift patient recovery through architectural aesthetics.
+      </p>
+    </div>
+
+    <!-- Gallery Masonry/Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {items.map((item) => (
+        <div class="relative rounded-3xl overflow-hidden shadow-xl border border-gold/15 group aspect-[4/3] bg-navy">
+          <!-- Gallery Image -->
+          <img 
+            src={item.image} 
+            alt={item.title} 
+            class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
+          />
+          <!-- Gradual gradient reveal on hover -->
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/40 to-transparent opacity-85 transition-opacity duration-300"></div>
+
+          <!-- Bottom Text details -->
+          <div class="absolute bottom-0 left-0 w-full p-8 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+            <span class="text-gold font-inter font-semibold text-[9px] uppercase tracking-[0.2em]">{item.subtitle}</span>
+            <h3 class="text-white font-playfair font-bold text-xl sm:text-2xl mt-1.5">{item.title}</h3>
+            
+            <!-- Hover details indicator -->
+            <div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span class="text-white font-inter text-[9px] uppercase tracking-wider font-semibold">Examine Infrastructure Details</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-gold"></i>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+---
+
+<Layout 
+  title="About Us | VYASINI Multi Specialty Hospital"
+  description="Learn about the mission, vision, core values, and community healthcare services at VYASINI Multi Specialty Hospital in Bodinayakanur and Sillamarathupatti."
+>
+  <PageBanner 
+    title="About Our Institution" 
+    subtitle="Committed to delivering compassionate, affordable, and quality clinical care locally."
+    currentPage="About Us"
+  />
+
+  <!-- Overview Section -->
+  <section class="py-24 bg-cream-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block">Our Foundation</span>
+          <h2 class="text-3xl sm:text-4xl font-bold font-playfair text-navy">
+            Vyasini Multi Specialty Hospital
+          </h2>
+          <p class="text-navy/80 font-light leading-relaxed text-sm sm:text-base">
+            Vyasini Multi Specialty Hospital is committed to delivering quality healthcare services to the people of Sillamarathupatti, Bodinayakanur, and surrounding areas. Our mission is to provide compassionate, affordable, and patient-focused healthcare through experienced doctors and modern medical facilities.
+          </p>
+          <p class="text-navy/70 font-light leading-relaxed text-sm">
+            Established with a deep commitment to elevate health standards in the Theni district, our clinic integrates a robust team of general physicians, surgeons, pediatricians, obstetricians, and emergency specialists, serving as a beacon of clinical hope.
+          </p>
+        </div>
+        <div class="lg:col-span-5 relative">
+          <!-- Offset Gold Outline Box -->
+          <div class="absolute -top-3 -left-3 w-full h-full border border-gold rounded-2xl pointer-events-none translate-x-2 translate-y-2"></div>
+          <div class="relative rounded-2xl overflow-hidden border border-gold/15 shadow-xl bg-navy">
+            <img src="/images/about-room.png" alt="Hospital Room" class="w-full h-[320px] object-cover scale-100 hover:scale-105 transition-transform duration-700 ease-out" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission, Vision & Core Values Section -->
+  <section class="py-24 bg-navy text-white relative">
+    <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Mission -->
+        <div class="p-8 rounded-2xl bg-navy-light/40 border border-gold/10 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+            <i data-lucide="target" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-white font-playfair font-bold text-xl">Our Mission</h3>
+          <p class="text-cream-dark/60 font-light text-xs leading-relaxed">
+            To provide comprehensive, compassionate, and affordable clinical treatments. We focus on healing and wellness by centering our systems around patient needs.
+          </p>
+        </div>
+
+        <!-- Vision -->
+        <div class="p-8 rounded-2xl bg-navy-light/40 border border-gold/10 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+            <i data-lucide="eye" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-white font-playfair font-bold text-xl">Our Vision</h3>
+          <p class="text-cream-dark/60 font-light text-xs leading-relaxed">
+            To be the leading, most trusted multi-specialty healthcare facility in the Theni district, recognized for clinical excellence, professional doctors, and hygienic comfort.
+          </p>
+        </div>
+
+        <!-- Core Values -->
+        <div class="p-8 rounded-2xl bg-navy-light/40 border border-gold/10 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-white font-playfair font-bold text-xl">Core Values</h3>
+          <ul class="space-y-2 text-cream-dark/60 font-light text-xs">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Patient-First Integrity</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Transparent & Affordable Care</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Professionalism & Ethics</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Continuous Medical Progress</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Care Commitment & Community Service -->
+  <section class="py-24 bg-cream-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        
+        <!-- Column 1: Commitment -->
+        <div class="space-y-6">
+          <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block">Our Promise</span>
+          <h3 class="text-2xl sm:text-3xl font-bold font-playfair text-navy">Patient Care Commitment</h3>
+          <p class="text-navy/70 font-light text-xs sm:text-sm leading-relaxed">
+            We pledge to provide an environment of healing. Our care standards ensure that from the moment you consult our reception desk to your follow-up checkups, you receive highly focused attention. Every patient path is designed for safety, discretion, and rapid recovery.
+          </p>
+          <div class="p-5 bg-white rounded-xl border-l-4 border-gold shadow-sm text-xs font-light text-navy/80 italic">
+            "Affordable treatments matched with clean, hygienic wards and experienced staff are the foundation of our care."
+          </div>
+        </div>
+
+        <!-- Column 2: Community Outreach -->
+        <div class="space-y-6">
+          <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block">Outreach</span>
+          <h3 class="text-2xl sm:text-3xl font-bold font-playfair text-navy">Community Healthcare</h3>
+          <p class="text-navy/70 font-light text-xs sm:text-sm leading-relaxed">
+            We serve as a vital lifeline for families in Bodinayakanur and Sillamarathupatti. By hosting regular free wellness seminars, child vaccination campaigns, and diabetes screening camps, we work to build a healthier, more resilient local community.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 bg-white rounded-lg border border-gold/15 text-center">
+              <span class="text-gold font-playfair font-bold text-2xl block">15,000+</span>
+              <span class="text-navy/55 font-inter text-[8px] uppercase tracking-wider block mt-1">Patients Served</span>
+            </div>
+            <div class="p-4 bg-white rounded-lg border border-gold/15 text-center">
+              <span class="text-gold font-playfair font-bold text-2xl block">50+</span>
+              <span class="text-navy/55 font-inter text-[8px] uppercase tracking-wider block mt-1">Outreach Camps</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Box -->
+  <section class="py-16 bg-navy-dark text-center border-t border-gold/10">
+    <div class="max-w-4xl mx-auto px-6 space-y-4">
+      <h3 class="text-white font-playfair font-bold text-xl sm:text-2xl">Want to Consult with Our Clinical Chiefs?</h3>
+      <p class="text-cream-dark/60 font-light text-xs max-w-xl mx-auto">
+        Schedule your health consult now. Online bookings are confirmed instantly by our medical coordinators.
+      </p>
+      <div class="pt-4">
+        <a href="/appointment" class="px-8 py-3.5 bg-gold hover:bg-gold-light text-navy-dark font-bold text-xs uppercase tracking-widest rounded-full transition-all duration-300 shadow-lg">
+          Book Appointment
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

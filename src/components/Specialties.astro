@@ -1,0 +1,103 @@
+---
+const specialties = [
+  {
+    icon: "activity",
+    title: "Cardiovascular Medicine",
+    desc: "Elite cardiology services covering diagnostic imaging, keyhole procedures, and luxury postoperative rehabilitation.",
+    features: ["Advanced Cath Labs", "VIP Recovery Suites", "Robotic Cardiac Surgery"]
+  },
+  {
+    icon: "brain",
+    title: "Neurology & Neurosurgery",
+    desc: "Pioneering therapies for neurological disorders and ultra-precise microsurgery using intraoperative MRI guidance.",
+    features: ["Brain Mapping Center", "Stroke Care Unit", "Microsurgical Theatre"]
+  },
+  {
+    icon: "bone",
+    title: "Premium Orthopedics",
+    desc: "Restoring joint integrity and motion using computerized navigation, robotic joint replacements, and premium sports therapy.",
+    features: ["Robotic Joint Replacements", "Elite Sports Rehab", "Arthroscopic Excellence"]
+  },
+  {
+    icon: "dna",
+    title: "Precision Oncology",
+    desc: "Individualized cancer therapeutics leveraging genomic mapping, immunotherapies, and advanced linear accelerators.",
+    features: ["Targeted Gene Therapy", "Advanced Radiotherapy", "Onco-Wellness Center"]
+  },
+  {
+    icon: "sparkles",
+    title: "Executive Wellness",
+    desc: "Bespoke full-body checkups and holistic longevity assessments for VIP patients seeking preventative health optimizations.",
+    features: ["Comprehensive Genomics", "Personal Longevity Coaching", "Private Check-up Lounges"]
+  },
+  {
+    icon: "baby",
+    title: "Boutique Maternity",
+    desc: "Celebrating birth in unmatched comfort with private birthing suites, specialized neo-natal units, and 5-star room service.",
+    features: ["LDR Suites (Labor/Delivery)", "24/7 Neonatal Support", "Postnatal Wellness Spa"]
+  }
+];
+---
+<section id="specialties" class="py-32 bg-navy relative overflow-hidden">
+  <!-- Gold Ambient Glow Backgrounds for Luxury Accent -->
+  <div class="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
+  <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-20">
+      <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block mb-3">Our Clinical Domains</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-white leading-tight">
+        World-Class medical Expertise in <span class="text-gold italic font-normal">Every Discipline</span>
+      </h2>
+      <p class="text-cream-dark/60 font-light mt-4 leading-relaxed text-sm sm:text-base">
+        Our medical center organizes treatment around dedicated departments equipped with the latest diagnostic breakthroughs and clinical therapeutics.
+      </p>
+    </div>
+
+    <!-- Specialties Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {specialties.map((spec) => (
+        <div class="glass-card-dark p-8 rounded-2xl border border-gold/10 hover-gold-glow flex flex-col justify-between group h-full transition-all duration-300">
+          <div>
+            <!-- Header Icon block -->
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center shrink-0 mb-6 transition-all duration-300 group-hover:bg-gold/20">
+              <i data-lucide={spec.icon} class="w-6 h-6 text-gold"></i>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-white font-playfair font-semibold text-xl mb-3 group-hover:text-gold transition-colors">
+              {spec.title}
+            </h3>
+
+            <!-- Description -->
+            <p class="text-cream-dark/70 text-sm font-light leading-relaxed mb-6">
+              {spec.desc}
+            </p>
+          </div>
+
+          <!-- Feature Bullet List -->
+          <div>
+            <ul class="space-y-2.5 border-t border-gold/5 pt-5">
+              {spec.features.map((feat) => (
+                <li class="flex items-center gap-2.5 text-[11px] font-medium tracking-wide text-cream-dark/95 uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                  {feat}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom luxury statement -->
+    <div class="mt-16 text-center">
+      <p class="text-cream-dark/50 text-xs font-light tracking-wide uppercase">
+        Need specialized care path advice? 
+        <a href="#contact" class="text-gold font-semibold hover:underline ml-1 uppercase">
+          Consult Our Concierge Team <i data-lucide="chevron-right" class="w-3.5 h-3.5 inline-block -mt-0.5"></i>
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

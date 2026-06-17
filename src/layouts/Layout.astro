@@ -1,0 +1,65 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+}
+
+const { 
+  title = "VYASINI Multi Specialty Hospital | Best Hospital in Bodinayakanur", 
+  description = "Experience exceptional healthcare and compassionate clinical care at VYASINI Multi Specialty Hospital in Sillamarathupatti near Bodinayakanur. Affordable treatments and 24/7 emergency care.",
+  keywords = "Best Hospital in Bodinayakanur, Hospital in Sillamarathupatti, Multispeciality Hospital in Bodinayakanur, Affordable Healthcare in Theni, Emergency Care Hospital, Family Healthcare Hospital, Healthcare Services in Theni District"
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Font Preconnect & Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    
+    <!-- Icons (Lucide Icons via CDN for simplicity and responsiveness) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="bg-cream text-navy min-h-screen flex flex-col font-inter selection:bg-gold selection:text-navy-dark">
+    <!-- Premium Header -->
+    <Header />
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+      <slot />
+    </main>
+
+    <!-- Premium Footer -->
+    <Footer />
+
+    <script>
+      // Initialize Lucide icons
+      document.addEventListener('DOMContentLoaded', () => {
+        // @ts-ignore
+        if (typeof lucide !== 'undefined') {
+          // @ts-ignore
+          lucide.createIcons();
+        }
+      });
+    </script>
+  </body>
+</html>

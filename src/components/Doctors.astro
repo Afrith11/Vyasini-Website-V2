@@ -1,0 +1,94 @@
+---
+const doctors = [
+  {
+    image: "/images/doctor-senior-male.png",
+    name: "Dr. Alexander Vyas, MD, FACC",
+    specialty: "Chief Cardiologist & Medical Director",
+    credentials: "Harvard Medical School | 20+ Years Experience",
+    bio: "Dr. Vyas is a pioneer in robotic-assisted cardiac surgery and holds clinical research credentials from top-tier institutions globally.",
+    achievements: ["Fellow of American College of Cardiology", "Pioneered Minimal Invasive Cath Procedures"]
+  },
+  {
+    image: "/images/doctor-specialist-female.png",
+    name: "Dr. Evelyn Sinclair, PhD, MD",
+    specialty: "Director of Neurosurgery",
+    credentials: "Johns Hopkins University | 15+ Years Experience",
+    bio: "Specializing in complex cranial microsurgery and functional neurosurgery, Dr. Sinclair chairs our Precision Neurology Initiative.",
+    achievements: ["Leading Neurological Researcher Award", "Pioneered Intraoperative Brain Mapping"]
+  }
+];
+---
+<section id="doctors" class="py-32 bg-cream-light relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+      <div class="max-w-2xl">
+        <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block mb-3">Distinguished Clinicians</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-navy leading-tight">
+          Guided by Internationally <span class="text-gold italic font-normal">Renowned Specialists</span>
+        </h2>
+      </div>
+      <p class="text-navy/70 font-light max-w-md leading-relaxed text-sm">
+        Our medical directors and clinical chiefs hold academic and surgical credentials from leading global centers, offering patients unparalleled diagnostics and care.
+      </p>
+    </div>
+
+    <!-- Doctors Showcase Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      {doctors.map((doc) => (
+        <div class="bg-white rounded-3xl border border-gold/15 overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group flex flex-col md:flex-row h-full">
+          <!-- Doctor Image Left -->
+          <div class="w-full md:w-2/5 relative h-[300px] md:h-auto overflow-hidden bg-navy">
+            <img 
+              src={doc.image} 
+              alt={doc.name} 
+              class="w-full h-full object-cover object-center scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-navy/30 to-transparent"></div>
+            <!-- Accent Gold Badge -->
+            <div class="absolute top-4 left-4 glass-card px-3 py-1 rounded-full border border-gold/40">
+              <span class="text-gold font-inter font-medium text-[9px] uppercase tracking-wider">Board Certified</span>
+            </div>
+          </div>
+
+          <!-- Doctor Info Right -->
+          <div class="w-full md:w-3/5 p-8 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div>
+                <span class="text-gold font-inter font-semibold text-[9px] uppercase tracking-wider">{doc.specialty}</span>
+                <h3 class="text-navy font-playfair font-bold text-xl sm:text-2xl mt-1 leading-snug">{doc.name}</h3>
+                <p class="text-navy/50 font-inter font-medium text-[10px] uppercase tracking-wider mt-1">{doc.credentials}</p>
+              </div>
+
+              <p class="text-navy/80 font-light text-xs leading-relaxed">
+                {doc.bio}
+              </p>
+
+              <!-- Achievements list -->
+              <div class="space-y-2 pt-2 border-t border-navy/5">
+                <span class="text-[9px] font-inter font-bold uppercase tracking-wider text-navy/40">Accreditations & Honors</span>
+                {doc.achievements.map((ach) => (
+                  <div class="flex items-start gap-2 text-[11px] text-navy/90 font-light">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold shrink-0 mt-0.5"></i>
+                    <span>{ach}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Booking CTA -->
+            <div class="pt-6 mt-6 border-t border-navy/5 flex items-center justify-between">
+              <a href="#contact" class="px-5 py-2.5 rounded-full bg-navy hover:bg-gold text-white hover:text-navy-dark font-semibold text-[10px] uppercase tracking-widest transition-all duration-300 shadow-md">
+                Consult Doctor
+              </a>
+              <a href="#contact" class="text-navy/60 hover:text-gold font-semibold text-[10px] uppercase tracking-widest flex items-center gap-1.5 transition-colors">
+                View Credentials <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

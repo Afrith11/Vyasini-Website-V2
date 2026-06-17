@@ -1,0 +1,71 @@
+---
+const testimonials = [
+  {
+    quote: "The clinical care was second to none, but it was the quiet luxury and absolute discretion that truly set Vyasini apart. It felt more like recuperating at a 5-star hotel than a surgical center.",
+    author: "Sir Richard Beverly",
+    location: "Executive Health Member",
+    stars: 5
+  },
+  {
+    quote: "From the state-of-the-art diagnostic imaging to the compassionate care of Dr. Vyas, my cardiac pathway was seamless. They turned a stressful medical event into a premium, reassuring experience.",
+    author: "Elena Rostova",
+    location: "VIP Cardiology Patient",
+    stars: 5
+  },
+  {
+    quote: "Boutique birthing suites, custom gourmet dining, and a dedicated team of neonatal specialists. Vyasini made the birth of our daughter feel like an exclusive and deeply cared-for retreat.",
+    author: "The Sterling Family",
+    location: "Maternity Suite Patient",
+    stars: 5
+  }
+];
+---
+<section id="testimonials" class="py-32 bg-navy relative overflow-hidden">
+  <!-- Glowing Background Orbs -->
+  <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-20">
+      <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block mb-3">Distinguished Guest Reviews</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-white leading-tight">
+        Healing Witnessed Through <span class="text-gold italic font-normal">Patient Gratitude</span>
+      </h2>
+    </div>
+
+    <!-- Testimonial Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {testimonials.map((test) => (
+        <div class="glass-card-dark p-8 rounded-3xl border border-gold/10 flex flex-col justify-between h-full hover:border-gold/30 transition-all duration-300 shadow-xl">
+          <div>
+            <!-- Five Stars -->
+            <div class="flex gap-1 mb-6">
+              {[...Array(test.stars)].map(() => (
+                <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+              ))}
+            </div>
+            
+            <!-- Quote Icon -->
+            <i data-lucide="quote" class="w-8 h-8 text-gold/20 mb-4 block"></i>
+            
+            <!-- Quote text -->
+            <p class="text-cream-dark/90 font-light text-sm sm:text-base leading-relaxed italic mb-8">
+              "{test.quote}"
+            </p>
+          </div>
+
+          <!-- Author Details -->
+          <div class="border-t border-gold/5 pt-6 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold font-playfair font-bold text-sm shrink-0">
+              {test.author[0]}
+            </div>
+            <div>
+              <h4 class="text-white font-playfair font-semibold text-sm">{test.author}</h4>
+              <p class="text-gold font-inter font-medium text-[9px] uppercase tracking-wider mt-0.5">{test.location}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

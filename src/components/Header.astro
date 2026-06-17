@@ -1,0 +1,117 @@
+---
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/specialities", label: "Specialities" },
+  { href: "/doctors", label: "Doctors" },
+  { href: "/facilities", label: "Facilities" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" }
+];
+---
+<header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-cream/95 backdrop-blur-md border-b border-gold/10 py-4 shadow-sm" id="main-header">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a href="/" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center bg-navy shadow-lg transition-transform duration-300 group-hover:rotate-12">
+        <span class="text-gold font-playfair font-bold text-xl">V</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-navy font-playfair font-bold tracking-widest text-lg md:text-xl uppercase leading-none">Vyasini</span>
+        <span class="text-gold font-inter font-medium text-[9px] uppercase tracking-[0.2em] mt-1 leading-none">Multi Specialty Hospital</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="hidden lg:flex items-center gap-8">
+      {navLinks.map((link) => {
+        const isActive = pathname === link.href;
+        return (
+          <a 
+            href={link.href} 
+            class={`font-semibold tracking-wide text-xs uppercase transition-all duration-200 border-b-2 py-1 ${
+              isActive 
+                ? "text-gold border-gold" 
+                : "text-navy/80 border-transparent hover:text-gold hover:border-gold/30"
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Appointment CTA Button -->
+    <div class="hidden md:flex items-center gap-4">
+      <a href="/appointment" class={`px-6 py-2.5 rounded-full border font-bold text-xs uppercase tracking-widest shadow-md transition-all duration-300 transform hover:-translate-y-0.5 ${
+        pathname === "/appointment" 
+          ? "bg-gold text-navy-dark border-gold" 
+          : "border-gold text-gold hover:bg-gold hover:text-navy-dark hover:shadow-gold/20"
+      }`}>
+        Appointment
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="lg:hidden text-navy focus:outline-none p-1.5 rounded-md border border-gold/20 hover:border-gold" id="menu-toggle" aria-label="Toggle Navigation Menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" id="menu-icon" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="hidden lg:hidden bg-cream border-t border-gold/10 absolute top-full left-0 w-full shadow-xl" id="mobile-menu">
+    <nav class="flex flex-col px-6 py-6 gap-4">
+      {navLinks.map((link) => {
+        const isActive = pathname === link.href;
+        return (
+          <a 
+            href={link.href} 
+            class={`font-semibold text-sm transition-colors uppercase py-2 border-b border-navy/5 ${
+              isActive ? "text-gold" : "text-navy/80 hover:text-gold"
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+      <a href="/appointment" class="mt-4 px-6 py-3 rounded-full bg-gold text-navy-dark text-center font-bold text-xs uppercase tracking-widest shadow-lg hover:bg-gold-light transition-all duration-300">
+        Book Appointment
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('main-header');
+  const toggleBtn = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+
+  // Change header appearance on scroll
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header?.classList.add('shadow-md', 'py-3');
+      header?.classList.remove('py-4');
+    } else {
+      header?.classList.remove('shadow-md', 'py-3');
+      header?.classList.add('py-4');
+    }
+  });
+
+  // Mobile menu toggle
+  toggleBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+    
+    // Toggle burger/close icon
+    if (mobileMenu?.classList.contains('hidden')) {
+      menuIcon?.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+    } else {
+      menuIcon?.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+    }
+  });
+</script>

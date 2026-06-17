@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Testimonials from '../components/Testimonials.astro';
+---
+
+<Layout 
+  title="VYASINI Multi Specialty Hospital | Best Hospital in Bodinayakanur & Sillamarathupatti"
+  description="VYASINI Multi Specialty Hospital in Sillamarathupatti, Bodinayakanur offers high-quality, affordable treatments, expert doctor care, and 24/7 critical emergency response."
+>
+  <!-- Fullscreen Hero section -->
+  <Hero />
+
+  <!-- Hospital Overview Section -->
+  <section class="py-32 bg-cream-light relative z-30">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <!-- Text Content Left -->
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block">Trust & Compassion</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-navy leading-tight">
+            Caring For Your Health, <br />
+            <span class="text-gold italic font-normal">Empowering Our Community</span>
+          </h2>
+          <p class="text-navy/80 font-light leading-relaxed text-base">
+            Vyasini Multi Specialty Hospital is committed to delivering quality healthcare services to the people of Sillamarathupatti, Bodinayakanur, and surrounding areas. Our mission is to provide compassionate, affordable, and patient-focused healthcare through experienced doctors and modern medical facilities.
+          </p>
+          
+          <!-- Rating badge -->
+          <div class="p-6 rounded-2xl bg-white border border-gold/15 shadow-md max-w-md flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center shrink-0">
+              <i data-lucide="star" class="w-6 h-6 fill-gold text-gold"></i>
+            </div>
+            <div>
+              <div class="text-navy font-playfair font-bold text-lg leading-tight">Google Rating: 4.3 ★</div>
+              <div class="text-navy/50 font-inter text-xs mt-0.5">Based on 21 verified patient reviews</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Highlights Right -->
+        <div class="lg:col-span-5 space-y-6">
+          <h3 class="text-navy font-playfair font-bold text-xl mb-4 border-b border-navy/5 pb-2">Patient Feedback Highlights</h3>
+          
+          <div class="space-y-4">
+            <div class="p-5 bg-white rounded-xl border-l-4 border-gold shadow-sm">
+              <p class="text-navy/80 font-light text-xs italic leading-relaxed">"Good doctor and good staff. Very professional."</p>
+            </div>
+            <div class="p-5 bg-white rounded-xl border-l-4 border-gold shadow-sm">
+              <p class="text-navy/80 font-light text-xs italic leading-relaxed">"Good service and caring. Highly recommended."</p>
+            </div>
+            <div class="p-5 bg-white rounded-xl border-l-4 border-gold shadow-sm">
+              <p class="text-navy/80 font-light text-xs italic leading-relaxed">"Excellent and affordable treatment for families."</p>
+            </div>
+            <div class="p-5 bg-white rounded-xl border-l-4 border-gold shadow-sm">
+              <p class="text-navy/80 font-light text-xs italic leading-relaxed">"Emergency care attended during critical situations instantly."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialties Preview Section -->
+  <section class="py-32 bg-navy text-white relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block mb-2">Our Clinical Focus</span>
+          <h2 class="text-3xl sm:text-4xl font-bold font-playfair leading-tight">
+            Specialized Departments
+          </h2>
+        </div>
+        <a href="/specialities" class="px-6 py-3 border border-gold/30 hover:border-gold text-gold hover:text-white rounded-full font-semibold text-xs uppercase tracking-widest transition-all duration-300">
+          View All Specialities
+        </a>
+      </div>
+
+      <!-- Preview Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Spec 1 -->
+        <div class="p-8 rounded-2xl bg-navy-light/40 border border-gold/10 hover-gold-glow flex flex-col justify-between h-full">
+          <div>
+            <i data-lucide="activity" class="w-8 h-8 text-gold mb-6"></i>
+            <h3 class="text-white font-playfair font-bold text-xl mb-3">General Medicine</h3>
+            <p class="text-cream-dark/60 font-light text-xs leading-relaxed">Comprehensive diagnosis and management of chronic and acute adult illnesses.</p>
+          </div>
+          <a href="/specialities" class="text-gold font-bold text-xs uppercase tracking-wider mt-6 inline-flex items-center gap-1">
+            Read More <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+        
+        <!-- Spec 2 -->
+        <div class="p-8 rounded-2xl bg-navy-light/40 border border-gold/10 hover-gold-glow flex flex-col justify-between h-full">
+          <div>
+            <i data-lucide="baby" class="w-8 h-8 text-gold mb-6"></i>
+            <h3 class="text-white font-playfair font-bold text-xl mb-3">Obstetrics & Gynaecology</h3>
+            <p class="text-cream-dark/60 font-light text-xs leading-relaxed">Dedicated pregnancy path planning, maternal support, and women's health wellness.</p>
+          </div>
+          <a href="/specialities" class="text-gold font-bold text-xs uppercase tracking-wider mt-6 inline-flex items-center gap-1">
+            Read More <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- Spec 3 -->
+        <div class="p-8 rounded-2xl bg-navy-light/40 border border-gold/10 hover-gold-glow flex flex-col justify-between h-full">
+          <div>
+            <i data-lucide="bone" class="w-8 h-8 text-gold mb-6"></i>
+            <h3 class="text-white font-playfair font-bold text-xl mb-3">Orthopaedics</h3>
+            <p class="text-cream-dark/60 font-light text-xs leading-relaxed">Joint reconstruction, fracture treatments, spine therapy, and specialized sports medicine.</p>
+          </div>
+          <a href="/specialities" class="text-gold font-bold text-xs uppercase tracking-wider mt-6 inline-flex items-center gap-1">
+            Read More <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us / Patient Trust Section -->
+  <section class="py-32 bg-cream-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em] block mb-3">The Vyasini Edge</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-navy leading-tight">
+          Why Patients Trust Us
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Reason 1 -->
+        <div class="p-6 bg-white rounded-2xl border border-gold/10 shadow-sm text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto text-gold">
+            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-navy font-playfair font-semibold text-lg">Caring Clinicians</h3>
+          <p class="text-navy/70 font-light text-xs leading-relaxed">Experienced doctors and dedicated nursing staff providing warm, personalized support.</p>
+        </div>
+
+        <!-- Reason 2 -->
+        <div class="p-6 bg-white rounded-2xl border border-gold/10 shadow-sm text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto text-gold">
+            <i data-lucide="coins" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-navy font-playfair font-semibold text-lg">Affordable Care</h3>
+          <p class="text-navy/70 font-light text-xs leading-relaxed">Excellent clinical outcomes delivered with transparent pricing to match local budgets.</p>
+        </div>
+
+        <!-- Reason 3 -->
+        <div class="p-6 bg-white rounded-2xl border border-gold/10 shadow-sm text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto text-gold">
+            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-navy font-playfair font-semibold text-lg">24/7 Emergency Care</h3>
+          <p class="text-navy/70 font-light text-xs leading-relaxed">Swift emergency intervention and diagnostic response during critical situations.</p>
+        </div>
+
+        <!-- Reason 4 -->
+        <div class="p-6 bg-white rounded-2xl border border-gold/10 shadow-sm text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto text-gold">
+            <i data-lucide="building-2" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-navy font-playfair font-semibold text-lg">Modern Facilities</h3>
+          <p class="text-navy/70 font-light text-xs leading-relaxed">Clean, hygienic settings, high-tech labs, pharmacy, and comfortable recovery zones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reusable VIP Testimonials -->
+  <Testimonials />
+
+  <!-- Emergency Call to Action Banner -->
+  <section class="py-24 bg-navy-dark border-t border-gold/10 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10 space-y-6">
+      <span class="text-gold font-inter font-semibold text-[10px] uppercase tracking-[0.25em]">24/7 Rapid Response Unit</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-playfair text-white">
+        Emergency Care in <span class="text-gold italic font-normal">Critical Situations</span>
+      </h2>
+      <p class="text-cream-dark/60 font-light max-w-xl mx-auto text-xs sm:text-sm">
+        Our medical trauma unit is fully staffed and ready to respond immediately. Valet ambulance drop-offs and urgent diagnostics are operational 24/7.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+        <a href="tel:+1800123456" class="px-8 py-4 bg-red-600 hover:bg-red-700 text-white rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 inline-flex items-center justify-center gap-2 shadow-lg shadow-red-900/20">
+          <i data-lucide="phone-call" class="w-4 h-4"></i> Call Emergency Desk
+        </a>
+        <a href="/appointment" class="px-8 py-4 border border-gold text-gold hover:bg-gold hover:text-navy-dark rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 inline-flex items-center justify-center">
+          Request Routine Consultation
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
